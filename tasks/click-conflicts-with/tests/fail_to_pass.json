@@ -1,0 +1,20 @@
+[
+ "tests/test_conflicts_with.py::test_basic_mutual_exclusion",
+ "tests/test_conflicts_with.py::test_conflict_detection_order_independent",
+ "tests/test_conflicts_with.py::test_conflict_in_subcommand",
+ "tests/test_conflicts_with.py::test_conflict_only_on_commandline_source",
+ "tests/test_conflicts_with.py::test_conflict_with_count_option",
+ "tests/test_conflicts_with.py::test_conflict_with_env_var",
+ "tests/test_conflicts_with.py::test_conflict_with_flag_option",
+ "tests/test_conflicts_with.py::test_conflict_with_multiple_option",
+ "tests/test_conflicts_with.py::test_conflict_with_prompt",
+ "tests/test_conflicts_with.py::test_conflict_with_short_and_long_options",
+ "tests/test_conflicts_with.py::test_count_option_with_count_greater_than_zero",
+ "tests/test_conflicts_with.py::test_error_message_uses_primary_display_name",
+ "tests/test_conflicts_with.py::test_multiple_conflicting_pairs",
+ "tests/test_conflicts_with.py::test_multiple_occurrences_count_as_provided",
+ "tests/test_conflicts_with.py::test_no_conflict_when_secondary_option_used",
+ "tests/test_conflicts_with.py::test_no_error_when_neither_provided",
+ "tests/test_conflicts_with.py::test_no_error_when_only_one_provided",
+ "tests/test_conflicts_with.py::test_nonexistent_conflict_name_ignored"
+]

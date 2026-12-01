@@ -1,0 +1,32 @@
+[
+ {
+  "attempt": 1,
+  "seconds": 107,
+  "valid": false,
+  "problems": [
+   "feature tests fail WITH the reference patch: tests/test_group_aliases.py::test_alias_with_token_normalize_func: another alias.\n        \"\"\"\n        if command_name not in self.commands:\n>           raise ValueError(f\"Command {command_name!r} is not registered.\")\nE           ValueError: Command 'build_image' is not registered.\n\nsrc/click/core.py:1824: ValueError; tests/test_group_aliases.py::test_alias_with_token_normalize_func: another alias.\n        \"\"\"\n        if command_name not in self.commands:\n>           raise ValueError(f\"Command {command_name!r} is not registered.\")\nE           ValueError: Command 'build_image' is not registered.\n\nsrc/click/core.py:1824: ValueError; tests/test_group_aliases.py::test_alias_with_token_normalize_func: another alias.\n        \"\"\"\n        if command_name not in self.commands:\n>           raise ValueError(f\"Command {command_name!r} is not registered.\")\nE           ValueError: Command 'build_image' is not registered.\n\nsrc/click/core.py:1824: ValueError"
+  ]
+ },
+ {
+  "attempt": 2,
+  "seconds": 294,
+  "valid": false,
+  "problems": [
+   "feature tests fail WITH the reference patch: tests/test_group_aliases.py::test_alias_with_token_normalize_func: (cmd_name)[0]:\n                self.parse_args(ctx, args)\n>           raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)\nE           click.exceptions.NoSuchCommand: No such command 'deploy_app'.\n\nsrc/click/core.py:2132: NoSuchCommand; tests/test_group_aliases.py::test_alias_with_token_normalize_func: (cmd_name)[0]:\n                self.parse_args(ctx, args)\n>           raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)\nE           click.exceptions.NoSuchCommand: No such command 'deploy_app'.\n\nsrc/click/core.py:2132: NoSuchCommand; tests/test_group_aliases.py::test_alias_with_token_normalize_func: (cmd_name)[0]:\n                self.parse_args(ctx, args)\n>           raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)\nE           click.exceptions.NoSuchCommand: No such command 'deploy_app'.\n\nsrc/click/core.py:2132: NoSuchCommand"
+  ]
+ },
+ {
+  "attempt": 3,
+  "seconds": 176,
+  "valid": false,
+  "problems": [
+   "feature tests fail WITH the reference patch: tests/test_group_aliases.py::test_command_added_after_alias_takes_precedence: xit_code == 0\n>       assert result.output == \"Real alias command\\n\"\nE       AssertionError: assert 'Original\\n' == 'Real alias command\\n'\nE         \nE         - Real alias command\nE         + Original\n\ntests/test_group_aliases.py:250: AssertionError; tests/test_group_aliases.py::test_command_added_after_alias_takes_precedence: xit_code == 0\n>       assert result.output == \"Real alias command\\n\"\nE       AssertionError: assert 'Original\\n' == 'Real alias command\\n'\nE         \nE         - Real alias command\nE         + Original\n\ntests/test_group_aliases.py:250: AssertionError; tests/test_group_aliases.py::test_command_added_after_alias_takes_precedence: xit_code == 0\n>       assert result.output == \"Real alias command\\n\"\nE       AssertionError: assert 'Original\\n' == 'Real alias command\\n'\nE         \nE         - Real alias command\nE         + Original\n\ntests/test_group_aliases.py:250: AssertionError"
+  ]
+ },
+ {
+  "attempt": 4,
+  "seconds": 230,
+  "valid": true,
+  "problems": []
+ }
+]

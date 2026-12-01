@@ -1,0 +1,45 @@
+[
+ {
+  "slug": "duration",
+  "title": "Duration parameter type",
+  "idea": "A click.Duration ParamType that parses strings like '90s', '1h30m' or '2d' into a number of seconds.",
+  "files_to_change": [
+   "src/click/types.py",
+   "src/click/__init__.py"
+  ]
+ },
+ {
+  "slug": "conflicts-with",
+  "title": "Mutually exclusive options",
+  "idea": "An Option keyword conflicts_with=[names] so that passing two conflicting options fails with a clean usage error.",
+  "files_to_change": [
+   "src/click/core.py"
+  ]
+ },
+ {
+  "slug": "format-table",
+  "title": "Plain text table formatter",
+  "idea": "click.format_table(rows, headers=None, padding=2) returns a string. Plain text only: columns are left-aligned and padded using len(str(cell)); NO special handling of ANSI escape codes or wide (CJK) characters. Cells are converted with str(); short rows are padded with empty cells; if headers are given, a header line and then a separator line of dashes (one run of dashes per column, as wide as the column) come first; lines have no trailing whitespace and are joined with newline, with no trailing newline; with no rows and no headers it returns an empty string.",
+  "files_to_change": [
+   "src/click/formatting.py",
+   "src/click/__init__.py"
+  ]
+ },
+ {
+  "slug": "group-aliases",
+  "title": "Command aliases for groups",
+  "idea": "Group.add_alias(alias, command_name) registers an alternative name for a command already in the group. Group.get_command resolves aliases, so invoking the alias runs the command. add_alias raises ValueError if command_name is not a registered command or if alias is already used by a command or another alias. Aliases are not listed by list_commands or in help output. Do not change the command decorators or the Command constructor.",
+  "files_to_change": [
+   "src/click/core.py"
+  ]
+ },
+ {
+  "slug": "truncate-text",
+  "title": "Text truncation helper",
+  "idea": "click.truncate_text(text, width, placeholder='...') returns text unchanged if len(text) <= width; otherwise it returns the first (width - len(placeholder)) characters followed by the placeholder, so the result has exactly width characters. If width is smaller than len(placeholder) it raises ValueError. It does not treat newlines or ANSI codes specially. Exposed from click.utils and from click.",
+  "files_to_change": [
+   "src/click/utils.py",
+   "src/click/__init__.py"
+  ]
+ }
+]

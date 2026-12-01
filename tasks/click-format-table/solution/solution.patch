@@ -1,0 +1,99 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..b5f56ab 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -39,6 +39,7 @@ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
++from .formatting import format_table as format_table
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
+ from .termui import confirm as confirm
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..c3f0d5b 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -299,6 +299,82 @@ class HelpFormatter:
+         return "".join(self.buffer)
+ 
+ 
++def format_table(
++    rows: cabc.Iterable[cabc.Iterable[object]],
++    headers: cabc.Iterable[object] | None = None,
++    padding: int = 2,
++) -> str:
++    """Format a list of rows into a plain text table.
++
++    :param rows: An iterable of iterables representing table rows.
++    :param headers: Optional iterable of header cells.
++    :param padding: Number of spaces between columns (default: 2).
++    :return: A formatted table string with no trailing newline.
++    :raises ValueError: If padding is negative.
++
++    Columns are left-aligned and padded using ``len(str(cell))``.
++    No special handling of ANSI escape codes or wide characters is performed.
++    Short rows are padded with empty cells. If headers are given, a header
++    line and a separator line of dashes are prepended.
++    """
++    if padding < 0:
++        raise ValueError("padding must be non-negative")
++
++    # Convert headers to list once if provided
++    header_cells: list[str] = []
++    if headers is not None:
++        header_cells = [str(cell) for cell in headers]
++
++    # Convert rows to list of lists of strings
++    str_rows = [[str(cell) for cell in row] for row in rows]
++
++    # Determine number of columns
++    num_cols = 0
++    if header_cells:
++        num_cols = max(num_cols, len(header_cells))
++    for row in str_rows:
++        num_cols = max(num_cols, len(row))
++
++    if num_cols == 0:
++        return ""
++
++    # Pad headers if shorter than num_cols
++    if header_cells:
++        header_cells.extend([""] * (num_cols - len(header_cells)))
++
++    # Pad each row to num_cols
++    for row in str_rows:
++        row.extend([""] * (num_cols - len(row)))
++
++    # Calculate column widths
++    col_widths = [0] * num_cols
++    if header_cells:
++        for i, cell in enumerate(header_cells):
++            col_widths[i] = max(col_widths[i], len(cell))
++    for row in str_rows:
++        for i, cell in enumerate(row):
++            col_widths[i] = max(col_widths[i], len(cell))
++
++    # Build lines
++    lines: list[str] = []
++    pad_str = " " * padding
++
++    if header_cells:
++        # Header row
++        header_parts = [cell.ljust(col_widths[i]) for i, cell in enumerate(header_cells)]
++        lines.append(pad_str.join(header_parts).rstrip())
++        # Separator row
++        sep_parts = ["-" * col_widths[i] for i in range(num_cols)]
++        lines.append(pad_str.join(sep_parts).rstrip())
++
++    # Data rows
++    for row in str_rows:
++        row_parts = [cell.ljust(col_widths[i]) for i, cell in enumerate(row)]
++        lines.append(pad_str.join(row_parts).rstrip())
++
++    return "\n".join(lines)
++
++
+ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+     """Given a list of option strings this joins them in the most appropriate
+     way and returns them in the form ``(formatted_string,

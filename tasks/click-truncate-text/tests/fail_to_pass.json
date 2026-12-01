@@ -1,0 +1,15 @@
+[
+ "tests/test_truncate_text.py::TestTruncateTextBasic::test_ansi_codes_not_handled_specially",
+ "tests/test_truncate_text.py::TestTruncateTextBasic::test_empty_placeholder",
+ "tests/test_truncate_text.py::TestTruncateTextBasic::test_newlines_and_special_chars_not_handled_specially",
+ "tests/test_truncate_text.py::TestTruncateTextBasic::test_no_truncation_needed",
+ "tests/test_truncate_text.py::TestTruncateTextBasic::test_truncation_with_custom_placeholder",
+ "tests/test_truncate_text.py::TestTruncateTextBasic::test_truncation_with_default_placeholder",
+ "tests/test_truncate_text.py::TestTruncateTextBasic::test_unicode_characters",
+ "tests/test_truncate_text.py::TestTruncateTextErrors::test_custom_placeholder_too_long_raises",
+ "tests/test_truncate_text.py::TestTruncateTextErrors::test_negative_width_raises",
+ "tests/test_truncate_text.py::TestTruncateTextErrors::test_width_equal_to_placeholder_works",
+ "tests/test_truncate_text.py::TestTruncateTextErrors::test_width_smaller_than_placeholder_raises",
+ "tests/test_truncate_text.py::TestTruncateTextExportedFromClick::test_available_via_click_module",
+ "tests/test_truncate_text.py::TestTruncateTextExportedFromClick::test_available_via_click_utils"
+]

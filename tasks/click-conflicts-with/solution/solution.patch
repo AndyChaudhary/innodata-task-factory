@@ -1,0 +1,80 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..af8052b 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2382,6 +2382,8 @@ class Parameter(ABC):
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        # Mutually exclusive options support. Default empty tuple for all parameters.
++        self.conflicts_with: tuple[str, ...] = ()
+ 
+         if help:
+             help = inspect.cleandoc(help)
+@@ -2806,6 +2808,11 @@ class Parameter(ABC):
+                 )
+                 echo(style(message, fg="red"), err=True)
+ 
++            # Check for mutually exclusive options conflict.
++            # Only check if this option was explicitly provided on the command line.
++            if source == ParameterSource.COMMANDLINE and self.conflicts_with:
++                self._check_conflicts(ctx, opts, value)
++
+             # Process the value through the parameter's type.
+             try:
+                 value = self.process_value(ctx, value)
+@@ -2848,6 +2855,36 @@ class Parameter(ABC):
+ 
+         return value, args
+ 
++    def _check_conflicts(
++        self, ctx: Context, opts: cabc.Mapping[str, t.Any], value: t.Any
++    ) -> None:
++        """Check if any mutually exclusive options were also provided on the command line."""
++        # For boolean flags with secondary options (e.g., --foo/--no-foo), the secondary
++        # flag (--no-foo) sets the value to False. Only the primary flag should count
++        # as "provided" for conflict purposes.
++        if self.is_bool_flag and self.secondary_opts and value is False:
++            return
++
++        for conflict_name in self.conflicts_with:
++            # The opts mapping contains all parameters that were provided on the command
++            # line, keyed by parameter name. If the conflicting option is in opts, it
++            # was explicitly provided.
++            if conflict_name in opts:
++                # Find the conflicting option's display name (primary opt)
++                conflict_display = conflict_name
++                for param in ctx.command.get_params(ctx):
++                    if param.name == conflict_name and isinstance(param, Option):
++                        conflict_display = param.opts[0] if param.opts else param.name
++                        break
++                # Find this option's display name (primary opt)
++                self_display = self.opts[0] if self.opts else self.name
++                raise UsageError(
++                    _("Error: Illegal usage: {opt1} is mutually exclusive with {opt2}.").format(
++                        opt1=self_display, opt2=conflict_display
++                    ),
++                    ctx=ctx,
++                )
++
+     def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+         return None
+ 
+@@ -2999,6 +3036,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3054,6 +3092,9 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        # Store conflicts_with as a tuple for immutability and fast iteration
++        self.conflicts_with = tuple(conflicts_with) if conflicts_with else ()
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 

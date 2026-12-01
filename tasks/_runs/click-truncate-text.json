@@ -1,0 +1,16 @@
+[
+ {
+  "attempt": 1,
+  "seconds": 70,
+  "valid": false,
+  "problems": [
+   "feature tests fail WITH the reference patch: tests/test_truncate_text.py::TestTruncateTextBasic::test_truncation_with_custom_placeholder:  truncate_text(\"hello world\", 9, \">>\")\n>       assert result == \"hello>>\"\nE       AssertionError: assert 'hello w>>' == 'hello>>'\nE         \nE         - hello>>\nE         + hello w>>\nE         ?      ++\n\ntests/test_truncate_text.py:19: AssertionError; tests/test_truncate_text.py::TestTruncateTextBasic::test_truncation_with_custom_placeholder:  truncate_text(\"hello world\", 9, \">>\")\n>       assert result == \"hello>>\"\nE       AssertionError: assert 'hello w>>' == 'hello>>'\nE         \nE         - hello>>\nE         + hello w>>\nE         ?      ++\n\ntests/test_truncate_text.py:19: AssertionError; tests/test_truncate_text.py::TestTruncateTextBasic::test_truncation_with_custom_placeholder:  truncate_text(\"hello world\", 9, \">>\")\n>       assert result == \"hello>>\"\nE       AssertionError: assert 'hello w>>' == 'hello>>'\nE         \nE         - hello>>\nE         + hello w>>\nE         ?      ++\n\ntests/test_truncate_text.py:19: AssertionError"
+  ]
+ },
+ {
+  "attempt": 2,
+  "seconds": 114,
+  "valid": true,
+  "problems": []
+ }
+]

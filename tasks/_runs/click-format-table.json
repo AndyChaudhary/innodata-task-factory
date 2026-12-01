@@ -1,0 +1,40 @@
+[
+ {
+  "attempt": 1,
+  "seconds": 97,
+  "valid": false,
+  "problems": [
+   "feature tests fail WITH the reference patch: tests/test_format_table.py::TestFormatTable::test_basic_table_no_headers:     AssertionError: assert 'a   bb\\nccc d' == 'a  bb \\nccc d  '\nE         \nE         - a  bb \nE         ?      -\nE         + a   bb\nE         ?  +\nE         - ccc d  \nE         ?      --\nE         + ccc d\n\ntests/test_format_table.py:9: AssertionError; tests/test_format_table.py::TestFormatTable::test_basic_table_no_headers:     AssertionError: assert 'a   bb\\nccc d' == 'a  bb \\nccc d  '\nE         \nE         - a  bb \nE         ?      -\nE         + a   bb\nE         ?  +\nE         - ccc d  \nE         ?      --\nE         + ccc d\n\ntests/test_format_table.py:9: AssertionError; tests/test_format_table.py::TestFormatTable::test_basic_table_no_headers:     AssertionError: assert 'a   bb\\nccc d' == 'a  bb \\nccc d  '\nE         \nE         - a  bb \nE         ?      -\nE         + a   bb\nE         ?  +\nE         - ccc d  \nE         ?      --\nE         + ccc d\n\ntests/test_format_table.py:9: AssertionError"
+  ]
+ },
+ {
+  "attempt": 2,
+  "seconds": 138,
+  "valid": false,
+  "problems": [
+   "feature tests fail WITH the reference patch: tests/test_format_table.py::TestFormatTable::test_basic_table_no_headers: e(rows, padding=1)\n>       assert result == \"a  bb\\nccc d\"\nE       AssertionError: assert 'a   bb\\nccc d' == 'a  bb\\nccc d'\nE         \nE         - a  bb\nE         + a   bb\nE         ?  +\nE           ccc d\n\ntests/test_format_table.py:9: AssertionError; tests/test_format_table.py::TestFormatTable::test_basic_table_no_headers: e(rows, padding=1)\n>       assert result == \"a  bb\\nccc d\"\nE       AssertionError: assert 'a   bb\\nccc d' == 'a  bb\\nccc d'\nE         \nE         - a  bb\nE         + a   bb\nE         ?  +\nE           ccc d\n\ntests/test_format_table.py:9: AssertionError; tests/test_format_table.py::TestFormatTable::test_basic_table_no_headers: e(rows, padding=1)\n>       assert result == \"a  bb\\nccc d\"\nE       AssertionError: assert 'a   bb\\nccc d' == 'a  bb\\nccc d'\nE         \nE         - a  bb\nE         + a   bb\nE         ?  +\nE           ccc d\n\ntests/test_format_table.py:9: AssertionError"
+  ]
+ },
+ {
+  "attempt": 3,
+  "seconds": 247,
+  "valid": false,
+  "problems": [
+   "feature tests fail WITH the reference patch: tests/test_format_table.py::TestFormatTable::test_cells_converted_with_str: assert result == \"1   2.5\\nTrue None\"\nE       AssertionError: assert '1    2.5\\nTrue None' == '1   2.5\\nTrue None'\nE         \nE         - 1   2.5\nE         + 1    2.5\nE         ?  +\nE           True None\n\ntests/test_format_table.py:66: AssertionError; tests/test_format_table.py::TestFormatTable::test_cells_converted_with_str: assert result == \"1   2.5\\nTrue None\"\nE       AssertionError: assert '1    2.5\\nTrue None' == '1   2.5\\nTrue None'\nE         \nE         - 1   2.5\nE         + 1    2.5\nE         ?  +\nE           True None\n\ntests/test_format_table.py:66: AssertionError; tests/test_format_table.py::TestFormatTable::test_cells_converted_with_str: assert result == \"1   2.5\\nTrue None\"\nE       AssertionError: assert '1    2.5\\nTrue None' == '1   2.5\\nTrue None'\nE         \nE         - 1   2.5\nE         + 1    2.5\nE         ?  +\nE           True None\n\ntests/test_format_table.py:66: AssertionError"
+  ]
+ },
+ {
+  "attempt": 4,
+  "seconds": 147,
+  "valid": false,
+  "problems": [
+   "feature tests fail WITH the reference patch: tests/test_format_table.py::TestFormatTable::test_table_with_headers: c  d' == 'Col1 Col2\\n-...a   bb\\nccc d'\nE         \nE           Col1 Col2\nE           ---- ----\nE         - a   bb\nE         + a    bb\nE         ?  +\nE         - ccc d\nE         + ccc  d\nE         ?     +\n\ntests/test_format_table.py:17: AssertionError; tests/test_format_table.py::TestFormatTable::test_table_with_headers: c  d' == 'Col1 Col2\\n-...a   bb\\nccc d'\nE         \nE           Col1 Col2\nE           ---- ----\nE         - a   bb\nE         + a    bb\nE         ?  +\nE         - ccc d\nE         + ccc  d\nE         ?     +\n\ntests/test_format_table.py:17: AssertionError; tests/test_format_table.py::TestFormatTable::test_table_with_headers: c  d' == 'Col1 Col2\\n-...a   bb\\nccc d'\nE         \nE           Col1 Col2\nE           ---- ----\nE         - a   bb\nE         + a    bb\nE         ?  +\nE         - ccc d\nE         + ccc  d\nE         ?     +\n\ntests/test_format_table.py:17: AssertionError"
+  ]
+ },
+ {
+  "attempt": 5,
+  "seconds": 194,
+  "valid": true,
+  "problems": []
+ }
+]

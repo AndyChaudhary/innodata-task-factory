@@ -1,0 +1,12 @@
+.venv/
+click/
+out/
+scratch/
+__pycache__/
+*.pyc
+factory.chatgpt-backup/
+*.tar.gz
+patch_v*.py
+set_llm.sh
+BASE_COMMIT
+tasks/*/validation/validate.log

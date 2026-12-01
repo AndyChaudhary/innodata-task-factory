@@ -1,0 +1,14 @@
+[
+ "tests/test_group_aliases.py::test_add_alias_basic",
+ "tests/test_group_aliases.py::test_add_alias_command_not_registered",
+ "tests/test_group_aliases.py::test_add_alias_conflicts_with_existing_alias",
+ "tests/test_group_aliases.py::test_add_alias_conflicts_with_existing_command",
+ "tests/test_group_aliases.py::test_add_alias_multiple",
+ "tests/test_group_aliases.py::test_alias_not_in_help",
+ "tests/test_group_aliases.py::test_alias_not_in_list_commands",
+ "tests/test_group_aliases.py::test_alias_resolution_in_get_command",
+ "tests/test_group_aliases.py::test_alias_with_token_normalize_func",
+ "tests/test_group_aliases.py::test_alias_works_with_chained_commands",
+ "tests/test_group_aliases.py::test_alias_works_with_command_collection",
+ "tests/test_group_aliases.py::test_command_added_after_alias_takes_precedence"
+]

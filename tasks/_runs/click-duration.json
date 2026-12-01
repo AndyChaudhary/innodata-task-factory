@@ -1,0 +1,40 @@
+[
+ {
+  "attempt": 1,
+  "seconds": 153,
+  "valid": false,
+  "problems": [
+   "feature tests fail WITH the reference patch: tests/test_duration.py::TestDurationParamType::test_cli_integration_invalid: duration\" in result.output\nE       assert 'is not a valid duration' in ''\nE        +  where '' = <Result UnboundLocalError(\"cannot access local variable '_' where it is not associated with a value\")>.output\n\ntests/test_duration.py:178: AssertionError; tests/test_duration.py::TestDurationParamType::test_cli_integration_invalid: duration\" in result.output\nE       assert 'is not a valid duration' in ''\nE        +  where '' = <Result UnboundLocalError(\"cannot access local variable '_' where it is not associated with a value\")>.output\n\ntests/test_duration.py:178: AssertionError; tests/test_duration.py::TestDurationParamType::test_cli_integration_invalid: duration\" in result.output\nE       assert 'is not a valid duration' in ''\nE        +  where '' = <Result UnboundLocalError(\"cannot access local variable '_' where it is not associated with a value\")>.output\n\ntests/test_duration.py:178: AssertionError"
+  ]
+ },
+ {
+  "attempt": 2,
+  "seconds": 370,
+  "valid": false,
+  "problems": [
+   "feature tests fail WITH the reference patch: tests/test_duration.py::TestDurationParamType::test_combined_units[1w2d3h4m5s-782645]: uration_type.convert(value, None, None) == expected\nE       AssertionError: assert 788645 == 782645\nE        +  where 788645 = convert('1w2d3h4m5s', None, None)\nE        +    where convert = DURATION.convert\n\ntests/test_duration.py:58: AssertionError; tests/test_duration.py::TestDurationParamType::test_combined_units[1w2d3h4m5s-782645]: uration_type.convert(value, None, None) == expected\nE       AssertionError: assert 788645 == 782645\nE        +  where 788645 = convert('1w2d3h4m5s', None, None)\nE        +    where convert = DURATION.convert\n\ntests/test_duration.py:58: AssertionError; tests/test_duration.py::TestDurationParamType::test_combined_units[1w2d3h4m5s-782645]: uration_type.convert(value, None, None) == expected\nE       AssertionError: assert 788645 == 782645\nE        +  where 788645 = convert('1w2d3h4m5s', None, None)\nE        +    where convert = DURATION.convert\n\ntests/test_duration.py:58: AssertionError"
+  ]
+ },
+ {
+  "attempt": 3,
+  "seconds": 140,
+  "valid": false,
+  "problems": [
+   "feature tests fail WITH the reference patch: tests/test_duration.py::TestDurationParamType::test_combined_units[2d5h-192600]: sert duration_type.convert(value, None, None) == expected\nE       AssertionError: assert 190800 == 192600\nE        +  where 190800 = convert('2d5h', None, None)\nE        +    where convert = DURATION.convert\n\ntests/test_duration.py:58: AssertionError; tests/test_duration.py::TestDurationParamType::test_combined_units[2d5h-192600]: sert duration_type.convert(value, None, None) == expected\nE       AssertionError: assert 190800 == 192600\nE        +  where 190800 = convert('2d5h', None, None)\nE        +    where convert = DURATION.convert\n\ntests/test_duration.py:58: AssertionError; tests/test_duration.py::TestDurationParamType::test_combined_units[2d5h-192600]: sert duration_type.convert(value, None, None) == expected\nE       AssertionError: assert 190800 == 192600\nE        +  where 190800 = convert('2d5h', None, None)\nE        +    where convert = DURATION.convert\n\ntests/test_duration.py:58: AssertionError"
+  ]
+ },
+ {
+  "attempt": 4,
+  "seconds": 113,
+  "valid": false,
+  "problems": [
+   "feature tests fail WITH the reference patch: tests/test_duration.py::TestDurationParamType::test_whitespace_handling: > t.NoReturn:\n        \"\"\"Helper method to fail with an invalid value message.\"\"\"\n>       raise BadParameter(message, ctx=ctx, param=param)\nE       click.exceptions.BadParameter: '1h\\t30m' is not a valid duration.\n\nsrc/click/types.py:222: BadParameter; tests/test_duration.py::TestDurationParamType::test_whitespace_handling: > t.NoReturn:\n        \"\"\"Helper method to fail with an invalid value message.\"\"\"\n>       raise BadParameter(message, ctx=ctx, param=param)\nE       click.exceptions.BadParameter: '1h\\t30m' is not a valid duration.\n\nsrc/click/types.py:222: BadParameter; tests/test_duration.py::TestDurationParamType::test_whitespace_handling: > t.NoReturn:\n        \"\"\"Helper method to fail with an invalid value message.\"\"\"\n>       raise BadParameter(message, ctx=ctx, param=param)\nE       click.exceptions.BadParameter: '1h\\t30m' is not a valid duration.\n\nsrc/click/types.py:222: BadParameter"
+  ]
+ },
+ {
+  "attempt": 5,
+  "seconds": 180,
+  "valid": true,
+  "problems": []
+ }
+]

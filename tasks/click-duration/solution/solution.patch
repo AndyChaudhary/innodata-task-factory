@@ -1,0 +1,124 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..f9debac 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,8 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import DURATION as DURATION
++from .types import DurationParamType as DurationParamType
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..3853133 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -816,6 +816,95 @@ class FloatRange(_NumberRangeBase[float, float], FloatParamType):
+         raise RuntimeError("Clamping is not supported for open bounds.")
+ 
+ 
++class DurationParamType(ParamType[int]):
++    """A parameter type that parses duration strings into seconds.
++
++    Supported formats: ``'90s'``, ``'1h30m'``, ``'2d'``, ``'1w2d3h4m5s'``.
++    Units: ``s`` (seconds), ``m`` (minutes), ``h`` (hours), ``d`` (days),
++    ``w`` (weeks). Case-insensitive. Whitespace is ignored.
++    Decimal numbers are supported (e.g. ``'1.5h'`` = 5400 seconds).
++
++    The result is returned as an integer number of seconds.
++    """
++
++    name = "duration"
++
++    _UNIT_MULTIPLIERS: t.ClassVar[dict[str, int]] = {
++        "s": 1,
++        "m": 60,
++        "h": 3600,
++        "d": 86400,
++        "w": 604800,
++    }
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        if isinstance(value, (int, float)):
++            return int(value)
++
++        if not isinstance(value, str):
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        value = value.strip().lower()
++        if not value:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        import re
++
++        # Match number + unit pairs, e.g. "1h", "30m", "1.5h"
++        pattern = re.compile(r"(\d+(?:\.\d+)?)\s*([smhdw])")
++        matches = pattern.findall(value)
++
++        if not matches:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        # Ensure the entire string was consumed (no invalid characters)
++        consumed = "".join(f"{num}{unit}" for num, unit in matches)
++        # Remove all whitespace from both strings for comparison
++        consumed_no_ws = re.sub(r"\s+", "", consumed)
++        value_no_ws = re.sub(r"\s+", "", value)
++        if consumed_no_ws != value_no_ws:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        # Check for duplicate units
++        seen_units: set[str] = set()
++        for num_str, unit in matches:
++            if unit in seen_units:
++                self.fail(
++                    _("{value!r} is not a valid duration.").format(value=value),
++                    param,
++                    ctx,
++                )
++            seen_units.add(unit)
++
++        total_seconds = 0.0
++        for num_str, unit in matches:
++            num = float(num_str)
++            total_seconds += num * self._UNIT_MULTIPLIERS[unit]
++
++        return int(total_seconds)
++
++    def __repr__(self) -> str:
++        return "DURATION"
++
++
+ class BoolParamType(ParamType[bool]):
+     name = "boolean"
+ 
+@@ -1429,6 +1518,10 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++#: A duration parameter type that parses strings like '90s', '1h30m', '2d'
++#: into seconds.
++DURATION: t.Final[DurationParamType] = DurationParamType()
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]

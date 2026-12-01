@@ -1,0 +1,25 @@
+[
+ {
+  "attempt": 1,
+  "seconds": 150,
+  "valid": false,
+  "problems": [
+   "feature tests fail WITH the reference patch: tests/test_conflicts_with.py::test_basic_mutual_exclusion:  \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--foo\", \"a\", \"--bar\", \"b\"])\n>       assert result.exit_code != 0\nE       assert 0 != 0\nE        +  where 0 = <Result okay>.exit_code\n\ntests/test_conflicts_with.py:16: AssertionError; tests/test_conflicts_with.py::test_basic_mutual_exclusion:  \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--foo\", \"a\", \"--bar\", \"b\"])\n>       assert result.exit_code != 0\nE       assert 0 != 0\nE        +  where 0 = <Result okay>.exit_code\n\ntests/test_conflicts_with.py:16: AssertionError; tests/test_conflicts_with.py::test_basic_mutual_exclusion:  \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--foo\", \"a\", \"--bar\", \"b\"])\n>       assert result.exit_code != 0\nE       assert 0 != 0\nE        +  where 0 = <Result okay>.exit_code\n\ntests/test_conflicts_with.py:16: AssertionError",
+   "reference patch breaks 65 existing tests, e.g. ['tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs0-pass_argv0]', 'tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs2-pass_argv2]', 'tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs3-pass_argv3]']. First errors: tests/test_arguments.py::test_nargs_star: ttribute 'conflicts_with'\")\nE        +  where AttributeError(\"'Argument' object has no attribute 'conflicts_with'\") = <Result AttributeError(\"'Argument' object has no attribute 'conflicts_with'\")>.exception\n\ntests/test_arguments.py:19: AssertionError; tests/test_arguments.py::test_nargs_tup: ttribute 'conflicts_with'\")\nE        +  where AttributeError(\"'Argument' object has no attribute 'conflicts_with'\") = <Result AttributeError(\"'Argument' object has no attribute 'conflicts_with'\")>.exception\n\ntests/test_arguments.py:33: AssertionError; tests/test_arguments.py::test_nargs_tup_composite[opts0]:  'conflicts_with'\") is None\nE        +  where AttributeError(\"'Argument' object has no attribute 'conflicts_with'\") = <Result AttributeError(\"'Argument' object has no attribute 'conflicts_with'\")>.exception\n\ntests/test_arguments.py:54: AssertionError"
+  ]
+ },
+ {
+  "attempt": 2,
+  "seconds": 217,
+  "valid": false,
+  "problems": [
+   "reference patch breaks 65 existing tests, e.g. ['tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs0-pass_argv0]', 'tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs2-pass_argv2]', 'tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs3-pass_argv3]']. First errors: tests/test_arguments.py::test_nargs_star: ttribute 'conflicts_with'\")\nE        +  where AttributeError(\"'Argument' object has no attribute 'conflicts_with'\") = <Result AttributeError(\"'Argument' object has no attribute 'conflicts_with'\")>.exception\n\ntests/test_arguments.py:19: AssertionError; tests/test_arguments.py::test_nargs_tup: ttribute 'conflicts_with'\")\nE        +  where AttributeError(\"'Argument' object has no attribute 'conflicts_with'\") = <Result AttributeError(\"'Argument' object has no attribute 'conflicts_with'\")>.exception\n\ntests/test_arguments.py:33: AssertionError; tests/test_arguments.py::test_nargs_tup_composite[opts0]:  'conflicts_with'\") is None\nE        +  where AttributeError(\"'Argument' object has no attribute 'conflicts_with'\") = <Result AttributeError(\"'Argument' object has no attribute 'conflicts_with'\")>.exception\n\ntests/test_arguments.py:54: AssertionError"
+  ]
+ },
+ {
+  "attempt": 3,
+  "seconds": 179,
+  "valid": true,
+  "problems": []
+ }
+]

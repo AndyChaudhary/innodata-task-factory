@@ -1,0 +1,41 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "innodata/click-byte-size"
+version = "1.0.0"
+description = "Add a ByteSize parameter type to click."
+authors = []
+keywords = ["click", "feature"]
+
+[metadata]
+author_name = "Team Nought"
+author_email = "unknown"
+difficulty = "easy"
+category = "software_engineering"
+tags = ["python", "feature"]
+repository = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+expert_time_estimate_min = 10.0
+junior_time_estimate_min = 30.0
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

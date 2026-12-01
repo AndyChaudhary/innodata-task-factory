@@ -1,0 +1,63 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..bf557c1 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -142,3 +142,5 @@ def __getattr__(name: str) -> object:
+         return _get_text_stream
+ 
+     raise AttributeError(name)
++
++from .types import ByteSize as ByteSize
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..fa6d535 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1435,3 +1435,48 @@ class OptionHelpExtra(t.TypedDict, total=False):
+     default: str
+     range: str
+     required: str
++
++
++class ByteSize(ParamType):
++    """Convert a human-readable size such as ``10``, ``1.5KiB`` or ``2GB``
++    to an integer number of bytes.
++    """
++
++    name = "byte_size"
++
++    _UNITS = {
++        "": 1,
++        "b": 1,
++        "k": 1024,
++        "m": 1024**2,
++        "g": 1024**3,
++        "t": 1024**4,
++        "kib": 1024,
++        "mib": 1024**2,
++        "gib": 1024**3,
++        "tib": 1024**4,
++        "kb": 1000,
++        "mb": 1000**2,
++        "gb": 1000**3,
++        "tb": 1000**4,
++    }
++
++    def convert(self, value, param, ctx):
++        import re
++        from decimal import Decimal
++
++        if isinstance(value, int) and not isinstance(value, bool):
++            if value < 0:
++                self.fail(f"{value!r} is not a valid size.", param, ctx)
++            return value
++
++        match = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*([A-Za-z]*)\s*", str(value))
++        factor = None
++        if match is not None:
++            factor = self._UNITS.get(match.group(2).lower())
++        if match is None or factor is None:
++            self.fail(f"{value!r} is not a valid size.", param, ctx)
++        return int(Decimal(match.group(1)) * factor)
++
++    def __repr__(self):
++        return "BYTE_SIZE"
